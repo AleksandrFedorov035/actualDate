@@ -1,39 +1,8 @@
 import React, {useState} from 'react';
-import moment from 'moment';
 import './App.css'
+import VideoList from './components/VideoList';
 
-function DateTime(props) {
-    const date = moment(props.date);
-    const now = moment();
-    const diff = now.diff(date);
 
-    if (diff < 60 * 60 * 1000) {
-        return (
-            <p className="date">{Math.floor(diff / (60 * 1000))} минут назад</p>
-        )
-    } else if (diff < 24 * 60 * 60 * 1000) {
-        return (
-            <p className="date">{Math.floor(diff / (60 * 60 * 1000))} часов назад</p>
-        )
-    } else {
-        return (
-            <p className="date">{Math.floor(diff / (24 * 60 * 60 * 1000))} дней назад</p>
-        )
-    }
-}
-
-function Video(props) {
-    return (
-        <div className="video">
-            <iframe src={props.url} frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            <DateTime date={props.date} />
-        </div>
-    )
-}
-
-function VideoList(props) {
-    return props.list.map(item => <Video url={item.url} date={item.date} />);
-}
 
 export default function App() {
     const [list, setList] = useState([
